@@ -113,13 +113,22 @@ pip install -r reqs.txt
 
 After having all set, you can enter the folder of the repository with your terminal and run like this:
 
-```
-python3 index.py [TEXT] [[save]] [[OUTPUT]]
+```text
+python3 index.py TEXT [save [OUTPUT]]
 ```
 
-* `TEXT` - Is a mandatory entry. It is the text you want to encode.
-* `save` - Is an optional entry that says you want to save the image. If you entry anything else in this position, it will not work and ignored, so the image will just pop up at the end of the execution.
-* `OUTPUT` - Is an optional entry that indicates the path name of the output image, if you want to save it. If you don't enter `save`, `OUTPUT` will be ignored. If you enter `save` and don't `OUTPUT`, an image with a datetime-based name will be saved.
+* `TEXT` is the text to encode. Quote it if it contains spaces.
+* `save` saves the image as a PNG. If omitted or replaced with another value, the script opens the image for viewing.
+* `OUTPUT` is an optional path used in save mode. The script appends `.png`. If the path is omitted or followed by extra arguments, the script uses a timestamp for the filename.
+
+```sh
+python3 index.py --help
+python3 index.py "t code is fun"
+python3 index.py "t code is fun" save
+python3 index.py "t code is fun" save example
+```
+
+Use `-- -h` or `-- --help` to encode the help flags as literal text.
 
 ### Using it on code
 
