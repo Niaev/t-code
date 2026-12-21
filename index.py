@@ -1,4 +1,4 @@
-"""Script for encoding text to image with T Code"""
+"""Encode and decode T Code images."""
 
 # General Imports
 import sys
@@ -8,13 +8,14 @@ from datetime import datetime
 # Project Imports
 from utils.handle_text import clear_text
 from utils.handle_matrix import get_text_array
-from utils.handle_images import matrix_to_image
+from utils.handle_images import image_to_matrix, matrix_to_image
+from utils.handle_decode import decode_matrix
 
 HELP_INVOCATIONS = (['-h'], ['--help'])
 
 def handle_options() -> tuple[str, int, str]:
     """Read the text, save mode, and output name from the command line."""
-    parser = ArgumentParser(description=__doc__)
+    parser = ArgumentParser(description=__doc__, epilog='Decode a PNG with --decode IMAGE.')
     parser.add_argument('text', nargs='?', help='Text to encode')
     parser.add_argument('mode', metavar='save', nargs='?', help='Save the image')
     parser.add_argument('output', nargs='?', help='Output path without the .png suffix')
@@ -23,7 +24,7 @@ def handle_options() -> tuple[str, int, str]:
     args = sys.argv[1:]
     if args not in HELP_INVOCATIONS:
         # Keep dash-prefixed values positional, including filenames.
-        if args[:2] not in (['--', '-h'], ['--', '--help']):
+        if args[:2] not in (['--', '-h'], ['--', '--help'], ['--', '--decode']):
             args = ['--', *args]
     options = parser.parse_args(args)
     if options.text is None:
@@ -50,7 +51,26 @@ def handle_options() -> tuple[str, int, str]:
 
     return options.text, save, outname
 
+def run_decode(args):
+    """Decode one PNG and print its text."""
+    from PIL import Image
+
+    parser = ArgumentParser(description='Decode an original-size T Code PNG.')
+    parser.add_argument('--decode', required=True, metavar='IMAGE')
+    options = parser.parse_args(args)
+    try:
+        with Image.open(options.decode, formats=['PNG']) as image:
+            text = decode_matrix(image_to_matrix(image))
+    except (OSError, ValueError, Image.DecompressionBombError) as error:
+        parser.error(str(error))
+    print(text)
+
+
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['--decode']:
+        run_decode(sys.argv[1:])
+        sys.exit()
+
     if sys.argv[1:] not in HELP_INVOCATIONS:
         print(sys.argv)
         print()
