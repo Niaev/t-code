@@ -23,6 +23,8 @@ A text to image cryptography
 
 * [Decoding a PNG](#decoding-a-png)
 
+* [Web workshop](#web-workshop)
+
 ## What is it?
 
 As the text on the top of this README says, it is a text to image cryptography. Actually, T Code concept is about transforming normal text to encoded text with a bunch of symbols that are pretty much different from any language's alphabet. About, this repository, it gets plain text and encodes it to PNG.
@@ -168,3 +170,12 @@ need their original size and colors.
 
 The decoded text reflects the [alphabet's normalization rules](#alphabet).
 For example, encoding and decoding `Hi!` gives `hi.`.
+
+## Web workshop
+
+Write a message, download it as PNG or SVG, or open an original-size T Code PNG
+and follow its symbols one step at a time. The workshop runs the same Python
+encoder and decoder as the CLI in a browser worker. Messages and images stay in
+the browser.
+
+See the [workshop guide](web/README.md) to run it locally or deploy it.
