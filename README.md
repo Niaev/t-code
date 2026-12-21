@@ -21,7 +21,7 @@ A text to image cryptography
   * [Using CLI encoder](#using-cli-encoder)
   * [Using it on code](#using-it-on-code)
 
-* [Decoder?](#decoder)
+* [Decoding a PNG](#decoding-a-png)
 
 ## What is it?
 
@@ -128,7 +128,7 @@ python3 index.py "t code is fun" save
 python3 index.py "t code is fun" save example
 ```
 
-Use `-- -h` or `-- --help` to encode the help flags as literal text.
+Use `-- -h`, `-- --help`, or `-- --decode` to encode those flags as literal text.
 
 ### Using it on code
 
@@ -153,6 +153,18 @@ img = matrix_to_image(l)
 img.save('Example.png')
 ```
 
-## Decoder?
+## Decoding a PNG
 
-Could be done, but decoding it without computer power is cooler.
+Pass an original-size T Code PNG to the decoder:
+
+```sh
+python3 index.py --decode imgs/examples/fun.png
+```
+
+This prints `t code is fun`. The decoder reads the 16×16 tiles, starts at the
+boxed symbol, and follows each symbol's direction, skipping tiles it has already
+read. Use PNGs saved by the encoder or the examples in this repository. The tiles
+need their original size and colors.
+
+The decoded text reflects the [alphabet's normalization rules](#alphabet).
+For example, encoding and decoding `Hi!` gives `hi.`.
