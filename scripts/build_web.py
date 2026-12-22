@@ -13,7 +13,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = '314.0.8'
-ARCHIVE_URL = f'https://registry.npmjs.org/pyodide/-/pyodide-{VERSION}.tgz'
+ARCHIVE_NAME = f'pyodide-{VERSION}.tgz'
+ARCHIVE_URL = f'https://registry.npmjs.org/pyodide/-/{ARCHIVE_NAME}'
 ARCHIVE_SHA256 = '9a52704e0ae5b07aaacb8e4fed9f1658e8024694a078695ea45ac79dee4cefcb'
 RUNTIME_FILES = (
     'pyodide.mjs', 'pyodide.asm.mjs', 'pyodide.asm.wasm',
@@ -82,17 +83,21 @@ def verified_bytes(path, url, expected_sha256):
     return data
 
 
+def pillow_release(source):
+    lock = json.load(source.extractfile('package/pyodide-lock.json'))
+    pillow = lock['packages']['pillow']
+    name = pillow['file_name']
+    return name, f'https://cdn.jsdelivr.net/pyodide/v{VERSION}/full/{name}', pillow['sha256']
+
+
 def build_site(output, runtime_archive, pillow_wheel):
     if output.exists() and any(output.iterdir()):
         raise ValueError('Use a new or empty output directory.')
 
     archive = verified_bytes(runtime_archive, ARCHIVE_URL, ARCHIVE_SHA256)
     with tarfile.open(fileobj=io.BytesIO(archive), mode='r:gz') as source:
-        lock = json.load(source.extractfile('package/pyodide-lock.json'))
-        pillow = lock['packages']['pillow']
-        wheel_name = pillow['file_name']
-        wheel_url = f'https://cdn.jsdelivr.net/pyodide/v{VERSION}/full/{wheel_name}'
-        wheel = verified_bytes(pillow_wheel, wheel_url, pillow['sha256'])
+        wheel_name, wheel_url, wheel_checksum = pillow_release(source)
+        wheel = verified_bytes(pillow_wheel, wheel_url, wheel_checksum)
         shutil.copytree(ROOT / 'web' / 'site', output, dirs_exist_ok=True)
         runtime = output / 'runtime'
         runtime.mkdir()

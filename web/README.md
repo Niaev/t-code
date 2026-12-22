@@ -19,17 +19,18 @@ inspect the emblem and drag to change the viewing angle.
 
 ## Run locally
 
-Build from the repository root with Python 3, using a new or empty output
-directory. The build fetches the pinned Pyodide runtime and its Pillow wheel.
+From the repository root, run setup once while online. It downloads and verifies
+the pinned Pyodide runtime and its Pillow wheel.
 
 ```sh
-python3 -m scripts.build_web site-output
-python3 -m http.server 8000 --bind 127.0.0.1 --directory site-output
+python3 index.py web --setup
+python3 index.py web
 ```
 
-Open `http://127.0.0.1:8000/`. The site serves its own runtime and Python files.
-To build using local copies of the same archives, supply `--runtime-archive`
-and `--pillow-wheel`.
+The launcher builds from the current checkout and serves the workshop locally
+using the cached runtime. Keep the terminal open while using the app. Run
+`python3 index.py web --no-browser` to print the address, or pass `--port 8000` to
+use a specific port.
 
 On the hosted site, **Download** offers a ZIP of the built workshop. Extract it
 and run `python3 -m http.server 8000 --bind 127.0.0.1` from the extracted directory
@@ -38,5 +39,7 @@ to run it offline.
 ## Deploy
 
 The repository's [Vercel configuration](../vercel.json) builds and publishes
-`site-output` using the same command. Set the Vercel project's production
-branch to `master` and attach `tcode.tiag0nes.com` when releasing the workshop.
+`site-output` with `python3 -m scripts.build_web site-output`. To build manually,
+use a new or empty output directory. To use local copies of the pinned archives,
+supply `--runtime-archive` and `--pillow-wheel`. Set the Vercel project's
+production branch to `master` and attach `tcode.tiag0nes.com` when releasing.

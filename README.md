@@ -130,7 +130,7 @@ python3 index.py "t code is fun" save
 python3 index.py "t code is fun" save example
 ```
 
-Use `-- -h`, `-- --help`, or `-- --decode` to encode those flags as literal text.
+Use `-- -h`, `-- --help`, `-- --decode`, or `-- web` to encode them as literal text.
 
 ### Using it on code
 
@@ -177,5 +177,12 @@ Write a message, download it as PNG or SVG, or open an original-size T Code PNG
 and follow its symbols one step at a time. The workshop runs the same Python
 encoder and decoder as the CLI in a browser worker. Messages and images stay in
 the browser.
+
+From a source checkout, prepare the runtime once while online and then launch:
+
+```sh
+python3 index.py web --setup
+python3 index.py web
+```
 
 See the [workshop guide](web/README.md) to run it locally or deploy it.
