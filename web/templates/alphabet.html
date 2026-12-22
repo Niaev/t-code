@@ -1,0 +1,50 @@
+<section id="alphabet" aria-label="T Code alphabet">
+  <div class="panel">
+    <div class="panel-bar alphabet-bar">
+      <label for="glyph-search">Find a glyph
+        <input id="glyph-search" type="search" placeholder="Try a, space, or north" autocomplete="off" spellcheck="false" disabled>
+      </label>
+      <p class="hint" id="match-count" role="status"></p>
+    </div>
+  </div>
+  <div class="panel alphabet-content">
+    <div class="glyph-loader" role="status"><span class="sr-only">Loading T Code…</span></div>
+    <div class="chart-scroll" hidden tabindex="0" aria-label="Scrollable chart of all 28 glyphs">
+      <table id="alphabet-chart">
+        <caption class="sr-only">T Code glyphs by direction and dot pattern</caption>
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<dialog id="glyph-dialog" class="panel" aria-labelledby="glyph-heading">
+  <div class="panel-bar">
+    <h2 id="glyph-heading">Glyph</h2>
+    <form method="dialog"><button type="submit" aria-label="Close glyph details">×</button></form>
+  </div>
+  <div class="dialog-content">
+    <div class="glyph-overview">
+      <div id="glyph-preview"><div id="glyph-shape"></div></div>
+      <dl id="glyph-properties" aria-live="polite">
+        <dt>Reads as</dt><dd id="glyph-character"></dd>
+        <dt>Side line</dt><dd id="glyph-direction"></dd>
+        <dt>Dots</dt><dd id="glyph-dots"></dd>
+      </dl>
+    </div>
+    <button class="edit-toggle" type="button" id="experiment-toggle" role="switch" aria-checked="false" aria-controls="experiment">
+      Try changing it <span class="switch" aria-hidden="true"></span>
+    </button>
+    <div id="experiment" hidden>
+      <div class="button-row experiment-controls" aria-label="Rotate side line">
+        <button class="button" type="button" id="rotate-left" aria-label="Rotate counterclockwise">↺ 90°</button>
+        <button class="button" type="button" id="rotate-right" aria-label="Rotate clockwise">↻ 90°</button>
+      </div>
+      <div class="button-row experiment-controls" aria-label="Change dot pattern">
+        <button class="button" type="button" id="dots-previous">↑ Previous pattern</button>
+        <button class="button" type="button" id="dots-next">↓ Next pattern</button>
+        <button class="button" type="button" id="restore-glyph">Reset glyph</button>
+      </div>
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,68 @@
+<div id="workshop">
+  <div class="mode-toggle" role="tablist" aria-label="Workshop">
+    <button type="button" role="tab" id="tab-write" aria-selected="true" aria-controls="write">Write</button>
+    <button type="button" role="tab" id="tab-read" aria-selected="false" aria-controls="read" tabindex="-1">Read</button>
+  </div>
+  <section id="write" role="tabpanel" aria-labelledby="tab-write">
+    <div class="workspace">
+      <div class="panel editor">
+        <label for="message">Your message</label>
+        <textarea id="message" rows="5" maxlength="4096" spellcheck="false">t code is fun</textarea>
+        <div class="example-row" aria-label="Example messages">
+          <button type="button" class="text-button" data-example="abc">abc</button>
+          <button type="button" class="text-button" data-example="aua">aua</button>
+          <button type="button" class="text-button" data-example="t code is fun">t code is fun</button>
+        </div>
+        <label for="normalized">Normalized text</label>
+        <output id="normalized" for="message"></output>
+        <p class="error" id="write-error" role="status"></p>
+      </div>
+      <div class="panel sheet-panel">
+        <div class="panel-bar"><h2>Sheet</h2><p class="hint" id="glyph-count"></p></div>
+        <div class="drawing" id="write-sheet" tabindex="0" aria-label="Scrollable T Code sheet" aria-busy="true">
+          <div class="glyph-loader" role="status"><span class="sr-only">Loading T Code…</span></div>
+        </div>
+        <div class="panel-bar sheet-actions">
+          <button id="read-written" class="button primary" type="button" disabled>Read this sheet</button>
+          <button id="save-png" class="button" type="button" disabled>Save PNG</button>
+          <button id="save-svg" class="button" type="button" disabled>Save SVG</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="read" role="tabpanel" aria-labelledby="tab-read" hidden>
+    <div class="workspace">
+      <div class="panel editor">
+        <h2>Reading</h2>
+        <div class="button-row">
+          <button class="button" type="button" id="read-editor" disabled>From writer</button>
+          <button class="button" type="button" id="open-sheet" disabled>Open PNG</button>
+          <input type="file" id="sheet-file" accept=".png,image/png" hidden>
+          <button class="button" type="button" id="read-example" disabled>Read example</button>
+        </div>
+        <label class="read-complete" for="read-complete">Decoded text
+          <textarea id="read-complete" rows="4" readonly></textarea>
+        </label>
+        <p class="hint" id="read-source" role="status">Open an original-size T Code PNG.</p>
+        <p class="error" id="read-error" role="status"></p>
+        <div class="step-info" id="reading-controls" hidden>
+          <h3 id="step-count"></h3>
+          <div class="button-row">
+            <button class="button" type="button" id="step-back">Previous</button>
+            <button class="button primary" type="button" id="step-forward">Next</button>
+            <button class="button" type="button" id="step-reset">Reset</button>
+          </div>
+          <p id="step-details" role="status"></p>
+          <label for="decoded-text">Text so far</label>
+          <output id="decoded-text" aria-live="polite"></output>
+        </div>
+      </div>
+      <div class="panel sheet-panel">
+        <div class="panel-bar"><h2>Sheet</h2><button id="download-step" class="button" type="button" disabled>Save SVG</button></div>
+        <div class="drawing" id="read-sheet" tabindex="0" aria-label="Scrollable T Code reading path" aria-busy="true">
+          <div class="glyph-loader" role="status"><span class="sr-only">Loading T Code…</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
