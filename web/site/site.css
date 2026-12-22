@@ -333,7 +333,7 @@ dialog form button { font-size: 2rem; width: 36px; line-height: 1; }
   width: 3rem;
   aspect-ratio: 1;
   background: var(--accent);
-  mask: url("./assets/t-code.svg") center / contain no-repeat;
+  mask: url("./assets/loading.svg") center / contain no-repeat;
 }
 .alphabet-content { margin-top: .75rem; }
 .alphabet-content .glyph-loader { min-height: 15rem; }

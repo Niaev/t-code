@@ -151,7 +151,7 @@ button:disabled { opacity: .5; cursor: default }
   :is(input, textarea, select):where(:not(:disabled, [type=checkbox])):active {
     animation: field-press .16s steps(2);
   }
-  .glyph-loader::before { animation: glyph-loading 1.6s steps(8, end) infinite; }
+  .glyph-loader::before { animation: glyph-loading 1.6s steps(4, end) infinite; }
   @keyframes glyph-loading { to { transform: rotate(1turn); } }
   #vhs:hover .switch, #vhs:active .switch { animation: switch-glitch .24s steps(2) }
   .signal-flash { animation: signal-glitch .26s steps(2) }

@@ -15,6 +15,8 @@ try {
     heading.id = previous ? `${slug}-${previous}` : slug;
     counts.set(slug, previous + 1);
   }
+  const contents = content.querySelector('#table-of-contents');
+  while (contents?.previousSibling) contents.previousSibling.remove();
   for (const link of content.querySelectorAll('a[href]')) {
     const href = link.getAttribute('href');
     if (!/^(?:[a-z]+:|\/\/|#|imgs\/)/i.test(href)) {
