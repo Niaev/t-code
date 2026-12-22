@@ -54,6 +54,12 @@ label { display: block; font-weight: 600; }
   border-block: 1px solid var(--line);
 }
 .drawing svg { display: block; flex: none; }
+.embed { background: var(--panel); }
+.embed main { max-width: 46rem; margin: auto; padding: .75rem; }
+.embed .editor { padding: 0; }
+.embed .drawing { height: var(--sheet-height, 10rem); border: 1px solid var(--line); margin-top: .65rem; }
+.embed-footer { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: .65rem; }
+.embed-footer a { color: var(--accent); }
 .grid-line { fill: none; stroke: #293944; stroke-width: 1.15; }
 .seen-cell { fill: #21313b; }
 .current-cell { fill: #34546a; stroke: #8bccf4; stroke-width: 1.2; }

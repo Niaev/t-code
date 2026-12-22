@@ -43,3 +43,14 @@ The repository's [Vercel configuration](../vercel.json) builds and publishes
 use a new or empty output directory. To use local copies of the pinned archives,
 supply `--runtime-archive` and `--pillow-wheel`. Set the Vercel project's
 production branch to `master` and attach `tcode.tiag0nes.com` when releasing.
+
+## Embed the writer
+
+The compact page at `/embed/` uses the workshop's writer. Once the site is
+deployed, use this iframe in the portfolio:
+
+```html
+<iframe title="T Code writer" src="https://tcode.tiag0nes.com/embed/"
+        width="640" height="430" loading="lazy"
+        style="display:block;max-width:100%;border:0"></iframe>
+```

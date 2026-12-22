@@ -1,9 +1,9 @@
 import { flash } from './chrome.mjs';
 import { drawing, save, saveSvg, standardSvg } from './drawing.mjs';
 import { runPython } from './python.mjs';
+import { setupWriter } from './writer.mjs';
 
 const get = id => document.getElementById(id);
-const message = get('message');
 const writeError = get('write-error');
 const readError = get('read-error');
 const fileInput = get('sheet-file');
@@ -30,48 +30,17 @@ tabs.forEach((tab, index) => {
 });
 
 function setup(paths) {
-  const writeGrid = drawing(get('write-sheet'), paths);
   const readGrid = drawing(get('read-sheet'), paths);
-  let writeVersion = 0;
   let readVersion = 0;
-  let pendingWrite = false;
   let savingPng = false;
-  let timer;
   let written = null;
   let opened = null;
   let step = 0;
 
   function updateWriteActions() {
-    const unavailable = pendingWrite || !written;
+    const unavailable = !written;
     for (const id of ['read-written', 'read-editor', 'save-svg']) get(id).disabled = unavailable;
     get('save-png').disabled = unavailable || savingPng;
-  }
-
-  function scheduleEncode(delay) {
-    const version = ++writeVersion;
-    clearTimeout(timer);
-    pendingWrite = true;
-    updateWriteActions();
-    timer = setTimeout(async () => {
-      const text = message.value;
-      writeError.textContent = '';
-      try {
-        const result = JSON.parse(await runPython('encode', text));
-        if (version !== writeVersion) return;
-        written = result;
-        if (!written && text) writeError.textContent = 'No T Code symbols in the message.';
-      } catch (error) {
-        if (version !== writeVersion) return;
-        written = null;
-        writeError.textContent = error.message;
-      }
-      pendingWrite = false;
-      get('normalized').textContent = written?.text ?? '';
-      const count = written?.cells.length ?? 0;
-      get('glyph-count').textContent = count ? `${count} ${count === 1 ? 'glyph' : 'glyphs'}` : '';
-      writeGrid.draw(written);
-      updateWriteActions();
-    }, delay);
   }
 
   function showStep(nextStep) {
@@ -129,13 +98,6 @@ function setup(paths) {
     showSheet(written, 'Sheet from the writer');
   }
 
-  message.addEventListener('input', () => scheduleEncode(120));
-  document.querySelectorAll('[data-example]').forEach(button => {
-    button.addEventListener('click', () => {
-      message.value = button.dataset.example;
-      scheduleEncode(0);
-    });
-  });
   get('read-written').addEventListener('click', () => {
     selectTab(1, true);
     fromWriter();
@@ -175,7 +137,10 @@ function setup(paths) {
     }
   });
   readGrid.draw();
-  scheduleEncode(0);
+  setupWriter(paths, sheet => {
+    written = sheet;
+    updateWriteActions();
+  });
 }
 
 try {

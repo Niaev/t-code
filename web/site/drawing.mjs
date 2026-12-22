@@ -47,6 +47,7 @@ export function saveSvg(svg, filename) {
 }
 
 export function drawing(element, paths) {
+  const embedded = Boolean(element.closest('.embed'));
   const patternId = `${element.id}-grid`;
   const markerId = `${element.id}-arrow`;
   const center = coordinate => coordinate * cell + cell / 2;
@@ -102,11 +103,13 @@ export function drawing(element, paths) {
     let unit;
     resize = () => {
       if (!element.clientWidth) return;
-      const maxHeight = Math.max(244, Math.min(780, innerHeight * .85));
-      unit = Math.max(22, Math.floor(Math.min(52, element.clientWidth / columns, (maxHeight - 2) / rows)));
+      const minHeight = embedded ? 144 : 244;
+      const maxHeight = Math.max(minHeight, Math.min(embedded ? 340 : 780, innerHeight * (embedded ? .62 : .85)));
+      const maxUnit = embedded ? 36 : 52;
+      unit = Math.max(embedded ? 18 : 22, Math.floor(Math.min(maxUnit, element.clientWidth / columns, (maxHeight - 2) / rows)));
       svg.setAttribute('width', columns * unit);
       svg.setAttribute('height', rows * unit);
-      const height = Math.max(244, Math.min(Math.floor(maxHeight), rows * unit + 2));
+      const height = Math.max(minHeight, Math.min(Math.floor(maxHeight), rows * unit + 2));
       element.style.setProperty('--sheet-height', `${height}px`);
     };
     resize();
