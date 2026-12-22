@@ -6,9 +6,9 @@ import json
 
 from PIL import Image
 
-from utils.handle_decode import trace_matrix
+from utils.handle_decode import STEPS, trace_matrix
 from utils.handle_images import border_image, get_image, image_to_matrix, matrix_to_image
-from utils.handle_matrix import get_text_array
+from utils.handle_matrix import get_direction, get_text_array
 from utils.handle_text import clear_text
 
 
@@ -35,10 +35,19 @@ def glyph_paths():
 
 def sheet(matrix):
     reading = trace_matrix(matrix)
+    row, column, char = reading[-1]
+    row_step, column_step = STEPS[get_direction(char)]
+    visited = {(y, x) for y, x, _ in reading}
+    row += row_step
+    column += column_step
+    while (row, column) in visited:
+        row += row_step
+        column += column_step
     return {
         'width': len(matrix[0]),
         'height': len(matrix),
-        'reading': reading,
+        'cells': [(x, y, symbol) for y, x, symbol in reading],
+        'end': (column, row),
         'text': ''.join(char for _, _, char in reading),
     }
 

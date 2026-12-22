@@ -19,6 +19,56 @@ RUNTIME_FILES = (
     'pyodide.mjs', 'pyodide.asm.mjs', 'pyodide.asm.wasm',
     'pyodide-lock.json', 'python_stdlib.zip',
 )
+PAGES = {
+    'workshop': ('index.html', 'T Code', 'A text to image cryptography'),
+    'alphabet': ('alphabet.html', 'Alphabet', 'Find the dot patterns down the rows and the side lines across the columns.'),
+    'docs': ('docs.html', 'Docs', ''),
+}
+
+
+def write_pages(output):
+    templates = ROOT / 'web' / 'templates'
+    shell = (templates / 'page.html').read_text(encoding='utf-8')
+    for page, (filename, heading, subtitle) in PAGES.items():
+        values = {
+            'page': page,
+            'title': heading if page == 'workshop' else f'{heading} · T Code',
+            'heading': heading,
+            'subtitle': f'<p>{subtitle}</p>' if subtitle else '',
+            'head': '<script defer src="./assets/marked.umd.js"></script>' if page == 'docs' else '',
+            'content': (templates / f'{page}.html').read_text(encoding='utf-8'),
+            **{f'{name}_current': ' aria-current="page"' if name == page else '' for name in PAGES},
+        }
+        content = shell
+        for key, value in values.items():
+            content = content.replace('{{' + key + '}}', value)
+        (output / filename).write_text(content, encoding='utf-8')
+
+
+def write_logo(assets):
+    rectangles = json.loads((assets / 'logo.json').read_text(encoding='utf-8'))
+    shapes = ''.join(
+        f'<rect x="{x}" y="{y}" width="{width}" height="{height}"/>'
+        for x, y, width, height in rectangles
+    )
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" '
+        f'fill="#8bccf4" shape-rendering="crispEdges">{shapes}</svg>\n'
+    )
+    (assets / 't-code.svg').write_text(svg, encoding='utf-8')
+
+
+def write_download(output):
+    files = sorted(path for path in output.rglob('*') if path.is_file())
+    pages = {filename for filename, _, _ in PAGES.values()}
+    with ZipFile(output / 't-code-workshop.zip', 'w', ZIP_DEFLATED) as archive:
+        for path in files:
+            name = path.relative_to(output).as_posix()
+            if name in pages:
+                html = path.read_text(encoding='utf-8')
+                archive.writestr(name, html.replace('data-vhs="off"', 'data-vhs="off" data-offline'))
+            else:
+                archive.write(path, name)
 
 
 def verified_bytes(path, url, expected_sha256):
@@ -50,9 +100,13 @@ def build_site(output, runtime_archive, pillow_wheel):
             (runtime / filename).write_bytes(source.extractfile(f'package/{filename}').read())
         (runtime / wheel_name).write_bytes(wheel)
 
-    assets = output / 'assets'
-    shutil.copyfile(ROOT / 'imgs' / 'other' / 't-code-100x100.png', assets / 't-code.png')
-    shutil.copyfile(ROOT / 'imgs' / 'examples' / 'fun.png', assets / 'example.png')
+    write_pages(output)
+    write_logo(output / 'assets')
+    shutil.copyfile(ROOT / 'README.md', output / 'README.md')
+    for folder in ('alphabet', 'examples'):
+        shutil.copytree(ROOT / 'imgs' / folder, output / 'imgs' / folder)
+    (output / 'imgs' / 'other').mkdir()
+    shutil.copyfile(ROOT / 'imgs/other/t-code-100x100.png', output / 'imgs/other/t-code-100x100.png')
     with ZipFile(runtime / 't-code.zip', 'w', ZIP_DEFLATED) as bundle:
         for path in sorted((ROOT / 'utils').glob('*.py')):
             bundle.write(path, path.relative_to(ROOT))
@@ -60,6 +114,7 @@ def build_site(output, runtime_archive, pillow_wheel):
             bundle.write(path, path.relative_to(ROOT))
         bundle.write(ROOT / 'imgs' / 'other' / 'border.png', 'imgs/other/border.png')
         bundle.write(ROOT / 'web' / 'bridge.py', 'tcode_web.py')
+    write_download(output)
 
 
 def main():
