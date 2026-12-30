@@ -10,9 +10,11 @@ Use **Previous**, **Next**, and **Reset** to follow the path from the boxed
 starting symbol. The grid marks the cells you've read and points to the next
 unread cell. **Save SVG** in the reader includes the grid, highlights, and arrow.
 
-**Alphabet** lets you search the 28 glyphs and inspect them. Select **Try changing
-it** to rotate the side line or step through the seven dot patterns. **Docs**
-shows the repository README and links directly to the alphabet explorer.
+**Alphabet** lets you search the 28 glyphs and inspect them. On narrow screens,
+scroll the chart sideways to see all four directions while the dot-pattern
+labels stay pinned on the left. Select **Try changing it** to rotate the side line
+or step through the seven dot patterns. **Docs** shows the repository README and
+links directly to the alphabet explorer.
 
 VHS effects start off and remember your choice. Select the T Code hologram to
 inspect the emblem and drag to change the viewing angle.
